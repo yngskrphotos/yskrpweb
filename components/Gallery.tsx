@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { imageSize } from "@/lib/content";
 import type { Photo } from "@/lib/content";
+import WatermarkedImage from "./WatermarkedImage";
 
 export default function Gallery({
   photos,
@@ -33,6 +34,8 @@ export default function Gallery({
       photo.category.trim().toLowerCase() ===
         cat.trim().toLowerCase()
   );
+
+  const current = open !== null ? list[open] : null;
 
   const close = () => {
     if (closing) return;
@@ -129,7 +132,7 @@ export default function Gallery({
 
   // Lock background scrolling
 
-  const viewerOpen = open !== null;
+  const viewerOpen = Boolean(current);
 
   useEffect(() => {
     if (!viewerOpen) return;
@@ -142,8 +145,6 @@ export default function Gallery({
       document.body.style.overflow = originalOverflow;
     };
   }, [viewerOpen]);
-
-  const current = open !== null ? list[open] : null;
 
   return (
     <div>
@@ -194,6 +195,7 @@ export default function Gallery({
               setDir("");
               setOpen(i);
             }}
+            onContextMenu={(event) => event.preventDefault()}
             aria-label={`Open ${photo.title}`}
             data-paper
             style={
@@ -204,17 +206,18 @@ export default function Gallery({
             }
             className="paper torn mb-4 block w-full cursor-zoom-in text-left"
           >
-            <img
+            <WatermarkedImage
               src={imageSize(photo.src, 800)}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
               loading="lazy"
               decoding="async"
+              wrapperClassName="relative w-full"
               className="block h-auto w-full object-contain"
             />
 
-            <span className="block pt-1 text-sm text-mute">
+            <span className="photo-caption block pt-1 text-sm text-mute">
               {photo.title}
             </span>
           </button>
@@ -231,13 +234,14 @@ export default function Gallery({
             aria-modal="true"
             aria-label="Photograph viewer"
             className="photo-viewer fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black p-5 text-white"
+            onContextMenu={(event) => event.preventDefault()}
             onClick={(event) => {
               if (event.target === event.currentTarget) {
                 close();
               }
             }}
           >
-            {/* Close button */}
+            {/* Close */}
 
             <button
               type="button"
@@ -248,7 +252,7 @@ export default function Gallery({
               Close
             </button>
 
-            {/* Previous photograph */}
+            {/* Previous */}
 
             <button
               type="button"
@@ -259,7 +263,7 @@ export default function Gallery({
               Prev
             </button>
 
-            {/* Next photograph */}
+            {/* Next */}
 
             <button
               type="button"
@@ -270,15 +274,15 @@ export default function Gallery({
               Next
             </button>
 
-            {/* Full-size photograph */}
+            {/* Full-size photograph with watermark */}
 
-            <img
+            <WatermarkedImage
               key={current.src}
               src={imageSize(current.src, 2000)}
               alt={current.alt}
               width={current.width}
               height={current.height}
-              className={`relative z-0 max-h-[74dvh] w-auto max-w-[92vw] object-contain ${
+              wrapperClassName={`relative z-0 w-fit max-w-[92vw] min-h-0 ${
                 closing
                   ? "lb-out"
                   : dir === "n"
@@ -287,6 +291,7 @@ export default function Gallery({
                       ? "slide-p"
                       : "lb-in"
               }`}
+              className="block max-h-[74dvh] w-auto max-w-[92vw] object-contain"
             />
 
             {/* Photograph information */}

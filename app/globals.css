@@ -99,7 +99,8 @@ h3 {
 
 .xerox {
   text-shadow: 3px 2px 0 var(--red);
-  animation: snap 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: snap 0.7s
+    cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 /* Buttons */
@@ -208,7 +209,8 @@ textarea {
 }
 
 .land {
-  animation: land 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: land 0.32s
+    cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 .slide-n {
@@ -227,7 +229,8 @@ textarea {
 
 .paper {
   opacity: 0;
-  transform: translateY(-50px) rotate(var(--r, -2deg));
+  transform: translateY(-50px)
+    rotate(var(--r, -2deg));
 }
 
 .paper.in {
@@ -244,7 +247,8 @@ textarea {
 
   55% {
     opacity: 1;
-    transform: translateY(7px) rotate(0.5deg) scale(0.995);
+    transform: translateY(7px)
+      rotate(0.5deg) scale(0.995);
   }
 
   100% {
@@ -277,8 +281,6 @@ textarea {
   --settle: 0deg;
 }
 
-/* Preserve full photograph proportions */
-
 .paper.torn img {
   clip-path: none;
   display: block;
@@ -288,7 +290,7 @@ textarea {
   object-fit: contain;
 }
 
-.paper.torn span {
+.paper.torn .photo-caption {
   color: #55524c;
   padding-top: 8px;
   overflow-wrap: anywhere;
@@ -318,6 +320,48 @@ textarea {
   }
 }
 
+/* Automatic watermark and photo protection */
+
+.protected-photo {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.protected-image {
+  display: block;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.watermarked-photo::after {
+  content: "";
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  z-index: 5;
+
+  width: clamp(65px, 22%, 160px);
+  aspect-ratio: 16 / 9;
+
+  background-image: url("/brand/logo.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 145% auto;
+
+  opacity: 0.55;
+  filter: drop-shadow(
+    0 1px 2px rgba(0, 0, 0, 0.8)
+  );
+
+  pointer-events: none;
+}
+
 /* Full-screen photograph viewer */
 
 .photo-viewer {
@@ -330,11 +374,15 @@ textarea {
   isolation: isolate;
   overflow: hidden;
   overscroll-behavior: none;
-  padding-top: max(20px, env(safe-area-inset-top));
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  padding-top: max(
+    20px,
+    env(safe-area-inset-top)
+  );
+  padding-bottom: max(
+    20px,
+    env(safe-area-inset-bottom)
+  );
 }
-
-/* Completely hide the original webpage behind the viewer */
 
 html:has(.photo-viewer),
 body:has(.photo-viewer) {
@@ -359,6 +407,19 @@ body:has(.photo-viewer)::after {
   object-fit: contain;
   flex-shrink: 1;
   min-height: 0;
+  max-width: 100%;
+}
+
+.photo-viewer .protected-photo {
+  flex-shrink: 1;
+  min-height: 0;
+  max-width: 92vw;
+}
+
+.photo-viewer .watermarked-photo::after {
+  right: 4%;
+  bottom: 4%;
+  width: clamp(75px, 23%, 180px);
 }
 
 /* Lightbox animations */
@@ -488,7 +549,7 @@ body:has(.photo-viewer)::after {
   }
 }
 
-/* Mobile layout and overflow protection */
+/* Mobile overflow protection */
 
 @media (max-width: 1023px) {
   html,
@@ -518,6 +579,16 @@ body:has(.photo-viewer)::after {
   .photo-viewer {
     width: 100%;
     max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .watermarked-photo::after {
+    width: clamp(60px, 23%, 110px);
+  }
+
+  .photo-viewer .watermarked-photo::after {
+    width: clamp(70px, 25%, 125px);
   }
 }
 
