@@ -1,16 +1,303 @@
-"use client";import {useEffect,useState} from "react";import {imageSize} from "@/lib/content";
-import type {Photo} from "@/lib/content";
-export default function Gallery({photos,categories,filters=true}:{photos:Photo[];categories:string[];filters?:boolean}){
-const [cat,setCat]=useState("All");const cats=categories.filter(c=>photos.some(p=>p.category.trim().toLowerCase()===c.trim().toLowerCase()));const [open,setOpen]=useState<number|null>(null);const [closing,setClosing]=useState(false);const [dir,setDir]=useState<""|"n"|"p">("");
-const list=photos.filter(p=>cat==="All"||p.category.trim().toLowerCase()===cat.trim().toLowerCase());
-const close=()=>{if(closing)return;setClosing(true);setTimeout(()=>{setOpen(null);setClosing(false);setDir("")},240)};
-useEffect(()=>{const els=document.querySelectorAll("[data-paper]");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));return()=>io.disconnect()},[cat,photos]);
-useEffect(()=>{if(open===null)return;const k=(e:KeyboardEvent)=>{if(e.key==="Escape")close();if(e.key==="ArrowRight"){setDir("n");setOpen(i=>((i??0)+1)%list.length)}if(e.key==="ArrowLeft"){setDir("p");setOpen(i=>((i??0)-1+list.length)%list.length)}};addEventListener("keydown",k);return()=>removeEventListener("keydown",k)},[open,list.length]);
-const cur=open!==null?list[open]:null;
-return(<div>{filters&&<div role="group" aria-label="Filter by category" className="my-8 flex flex-wrap gap-2.5">{["All",...cats].map(c=><button type="button" key={c} aria-pressed={cat===c} onClick={()=>{setOpen(null);setCat(c)}} className={`border-2 border-ink px-4 py-2 font-semibold ${cat===c?"bg-ink text-paper":""}`}>{c}</button>)}</div>}
-{list.length===0&&<p className="text-mute">No photographs in this category yet.</p>}<div key={cat} className="columns-1 gap-4 sm:columns-2 lg:columns-3">{list.map((p,i)=><button type="button" key={p.src} onClick={()=>{setDir("");setOpen(i)}} aria-label={`Open ${p.title}`} data-paper style={{"--r":`${[-3,2,-1.5][i%3]}deg`,animationDelay:`${(i%3)*90}ms`} as React.CSSProperties} className="paper torn mb-4 block w-full cursor-zoom-in text-left"><img src={imageSize(p.src,800)} alt={p.alt} width={p.width} height={p.height} loading="lazy" className="h-auto w-full" decoding="async"/><span className="block pt-1 text-sm text-mute">{p.title}</span></button>)}</div>
-{cur&&<div role="dialog" aria-modal="true" aria-label="Photograph viewer" className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-5 text-white ${closing?"bgout":"bgin"}`} onClick={e=>{if(e.target===e.currentTarget)close()}}>
-<button className="absolute right-4 top-4 bg-white px-4 py-3 font-semibold text-black" onClick={close} autoFocus>Close</button>
-<button aria-label="Previous photograph" className="absolute left-3 top-1/2 bg-white px-4 py-3 font-semibold text-black" onClick={()=>{setDir("p");setOpen((open!-1+list.length)%list.length)}}>Prev</button>
-<button aria-label="Next photograph" className="absolute right-3 top-1/2 bg-white px-4 py-3 font-semibold text-black" onClick={()=>{setDir("n");setOpen((open!+1)%list.length)}}>Next</button>
-<img key={cur.src} src={imageSize(cur.src,2000)} alt={cur.alt} width={cur.width} height={cur.height} className={`max-h-[74vh] object-contain w-auto max-w-[92vw] ${closing?"lb-out":dir==="n"?"slide-n":dir==="p"?"slide-p":"lb-in"}`}/><p className="mt-4 max-w-prose text-center">{cur.title}{cur.description&&`. ${cur.description}`}</p></div>}</div>)}
+"use client";
+
+import { useEffect, useState } from "react";
+import { imageSize } from "@/lib/content";
+import type { Photo } from "@/lib/content";
+
+export default function Gallery({
+  photos,
+  categories,
+  filters = true,
+}: {
+  photos: Photo[];
+  categories: string[];
+  filters?: boolean;
+}) {
+  const [cat, setCat] = useState("All");
+  const [open, setOpen] = useState<number | null>(null);
+  const [closing, setClosing] = useState(false);
+  const [dir, setDir] = useState<"" | "n" | "p">("");
+
+  const cats = categories.filter((category) =>
+    photos.some(
+      (photo) =>
+        photo.category.trim().toLowerCase() ===
+        category.trim().toLowerCase()
+    )
+  );
+
+  const list = photos.filter(
+    (photo) =>
+      cat === "All" ||
+      photo.category.trim().toLowerCase() ===
+        cat.trim().toLowerCase()
+  );
+
+  const close = () => {
+    if (closing) return;
+
+    setClosing(true);
+
+    setTimeout(() => {
+      setOpen(null);
+      setClosing(false);
+      setDir("");
+    }, 240);
+  };
+
+  const previous = () => {
+    if (!list.length) return;
+
+    setDir("p");
+
+    setOpen(
+      (current) =>
+        ((current ?? 0) - 1 + list.length) % list.length
+    );
+  };
+
+  const next = () => {
+    if (!list.length) return;
+
+    setDir("n");
+
+    setOpen(
+      (current) => ((current ?? 0) + 1) % list.length
+    );
+  };
+
+  // Paper landing animation
+
+  useEffect(() => {
+    const elements = document.querySelectorAll("[data-paper]");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => {
+        element.classList.add("in");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+      }
+    );
+
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [cat, photos]);
+
+  // Keyboard navigation
+
+  useEffect(() => {
+    if (open === null) return;
+
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+      }
+
+      if (event.key === "ArrowRight") {
+        next();
+      }
+
+      if (event.key === "ArrowLeft") {
+        previous();
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [open, list.length, closing]);
+
+  // Prevent background scrolling in the photo viewer
+
+  useEffect(() => {
+    if (open === null) return;
+
+    const originalOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [open]);
+
+  const current = open !== null ? list[open] : null;
+
+  return (
+    <div>
+      {filters && (
+        <div
+          role="group"
+          aria-label="Filter by category"
+          className="my-8 flex flex-wrap gap-2.5"
+        >
+          {["All", ...cats].map((category) => (
+            <button
+              type="button"
+              key={category}
+              aria-pressed={cat === category}
+              onClick={() => {
+                setOpen(null);
+                setCat(category);
+              }}
+              className={`border-2 border-ink px-4 py-2 font-semibold ${
+                cat === category
+                  ? "bg-ink text-paper"
+                  : ""
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {list.length === 0 && (
+        <p className="text-mute">
+          No photographs in this category yet.
+        </p>
+      )}
+
+      {/* Photograph gallery */}
+
+      <div
+        key={cat}
+        className="columns-1 gap-4 sm:columns-2 lg:columns-3"
+      >
+        {list.map((photo, i) => (
+          <button
+            type="button"
+            key={`${photo.src}-${i}`}
+            onClick={() => {
+              setDir("");
+              setOpen(i);
+            }}
+            aria-label={`Open ${photo.title}`}
+            data-paper
+            style={
+              {
+                "--r": `${[-3, 2, -1.5][i % 3]}deg`,
+                animationDelay: `${(i % 3) * 90}ms`,
+              } as React.CSSProperties
+            }
+            className="paper torn mb-4 block w-full cursor-zoom-in text-left"
+          >
+            <img
+              src={imageSize(photo.src, 800)}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full object-contain"
+            />
+
+            <span className="block pt-1 text-sm text-mute">
+              {photo.title}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {/* Photograph viewer */}
+
+      {current && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photograph viewer"
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-5 text-white ${
+            closing ? "bgout" : "bgin"
+          }`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              close();
+            }
+          }}
+        >
+          {/* Close */}
+
+          <button
+            type="button"
+            className="absolute right-4 top-4 z-30 bg-white px-4 py-3 font-semibold text-black"
+            onClick={close}
+            autoFocus
+          >
+            Close
+          </button>
+
+          {/* Previous */}
+
+          <button
+            type="button"
+            aria-label="Previous photograph"
+            className="absolute left-3 top-1/2 z-20 -translate-y-1/2 bg-white/90 px-3 py-3 font-semibold text-black sm:px-4"
+            onClick={previous}
+          >
+            Prev
+          </button>
+
+          {/* Next */}
+
+          <button
+            type="button"
+            aria-label="Next photograph"
+            className="absolute right-3 top-1/2 z-20 -translate-y-1/2 bg-white/90 px-3 py-3 font-semibold text-black sm:px-4"
+            onClick={next}
+          >
+            Next
+          </button>
+
+          {/* Full photograph */}
+
+          <img
+            key={current.src}
+            src={imageSize(current.src, 2000)}
+            alt={current.alt}
+            width={current.width}
+            height={current.height}
+            className={`relative z-0 max-h-[74vh] w-auto max-w-[92vw] object-contain ${
+              closing
+                ? "lb-out"
+                : dir === "n"
+                  ? "slide-n"
+                  : dir === "p"
+                    ? "slide-p"
+                    : "lb-in"
+            }`}
+          />
+
+          {/* Photograph information */}
+
+          <p className="relative z-10 mt-4 max-w-prose text-center text-sm sm:text-base">
+            {current.title}
+            {current.description && `. ${current.description}`}
+          </p>
+
+          <p className="mt-2 text-sm text-white/60">
+            {(open ?? 0) + 1} / {list.length}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
