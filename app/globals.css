@@ -51,6 +51,10 @@ h1,h2,h3{overflow-wrap:anywhere}
 .torn span{overflow-wrap:anywhere;line-height:1.4}
 input,select,textarea{max-width:100%}
 @media(max-width:400px){.btn{padding:12px 17px}h2{font-size:2.5rem}}
+<<<<<<< HEAD
+=======
+
+>>>>>>> 04b0342 (Fix photograph paper gallery styling)
 .paper.torn {
   padding: 8px 8px 10px;
   background: #f1efe8;
@@ -67,6 +71,10 @@ input,select,textarea{max-width:100%}
 .paper.torn:nth-child(3n+3) {
   --settle: 0deg;
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 04b0342 (Fix photograph paper gallery styling)
 .paper.torn img {
   clip-path: none !important;
   display: block;
