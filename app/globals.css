@@ -39,8 +39,6 @@ input,select,textarea{width:100%;padding:12px;border:2px solid var(--ink);backgr
 h1,h2,h3{overflow-wrap:anywhere}
 .hero h1{font-size:clamp(3rem,11vw,9rem);line-height:1.02}
 .project-title{font-size:clamp(2.8rem,8vw,6rem)}
-/* Use the supplied transparent artwork. Crop the empty viewfinder margin,
-   rather than making the whole logo into a tiny, backed image. */
 .brand-link{display:block;width:fit-content;flex-shrink:0;line-height:1}
 .brand-logo{display:block;position:relative;overflow:hidden;background:transparent;padding:0;border-radius:0}
 .brand-logo img{display:block;position:absolute;width:147.0588%;max-width:none;height:auto;left:-22.0588%;top:-20.718%;filter:invert(1) hue-rotate(180deg)}
@@ -53,3 +51,61 @@ h1,h2,h3{overflow-wrap:anywhere}
 .torn span{overflow-wrap:anywhere;line-height:1.4}
 input,select,textarea{max-width:100%}
 @media(max-width:400px){.btn{padding:12px 17px}h2{font-size:2.5rem}}
+.paper.torn {
+  padding: 8px 8px 10px;
+  background: #f1efe8;
+  box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.25);
+  break-inside: avoid;
+  overflow: visible;
+  --settle: -0.8deg;
+}
+
+.paper.torn:nth-child(3n+2) {
+  --settle: 0.8deg;
+}
+
+.paper.torn:nth-child(3n+3) {
+  --settle: 0deg;
+}
+.paper.torn img {
+  clip-path: none !important;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.paper.torn span {
+  color: #55524c;
+  padding-top: 8px;
+}
+
+.paper.torn.in {
+  animation: printSettle 0.8s
+    cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes printSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(-45px)
+      rotate(var(--r)) scale(1.03);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(3px) rotate(0deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(var(--settle));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper.torn {
+    opacity: 1;
+    transform: none;
+  }
+}
