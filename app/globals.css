@@ -71,10 +71,7 @@ input,select,textarea{max-width:100%}
 .paper.torn:nth-child(3n+3) {
   --settle: 0deg;
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> 04b0342 (Fix photograph paper gallery styling)
 .paper.torn img {
   clip-path: none !important;
   display: block;
