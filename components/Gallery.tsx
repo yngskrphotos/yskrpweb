@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { imageSize } from "@/lib/content";
 import type { Photo } from "@/lib/content";
 
@@ -46,7 +47,7 @@ export default function Gallery({
   };
 
   const previous = () => {
-    if (!list.length) return;
+    if (!list.length || closing) return;
 
     setDir("p");
 
@@ -57,7 +58,7 @@ export default function Gallery({
   };
 
   const next = () => {
-    if (!list.length) return;
+    if (!list.length || closing) return;
 
     setDir("n");
 
@@ -126,10 +127,12 @@ export default function Gallery({
     };
   }, [open, list.length, closing]);
 
-  // Prevent background scrolling in the photo viewer
+  // Lock background scrolling
+
+  const viewerOpen = open !== null;
 
   useEffect(() => {
-    if (open === null) return;
+    if (!viewerOpen) return;
 
     const originalOverflow = document.body.style.overflow;
 
@@ -138,7 +141,7 @@ export default function Gallery({
     return () => {
       document.body.style.overflow = originalOverflow;
     };
-  }, [open]);
+  }, [viewerOpen]);
 
   const current = open !== null ? list[open] : null;
 
@@ -177,7 +180,7 @@ export default function Gallery({
         </p>
       )}
 
-      {/* Photograph gallery */}
+      {/* Printed photograph gallery */}
 
       <div
         key={cat}
@@ -218,86 +221,87 @@ export default function Gallery({
         ))}
       </div>
 
-      {/* Photograph viewer */}
+      {/* Full-screen photograph viewer */}
 
-      {current && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Photograph viewer"
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-5 text-white ${
-            closing ? "bgout" : "bgin"
-          }`}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              close();
-            }
-          }}
-        >
-          {/* Close */}
-
-          <button
-            type="button"
-            className="absolute right-4 top-4 z-30 bg-white px-4 py-3 font-semibold text-black"
-            onClick={close}
-            autoFocus
+      {current &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photograph viewer"
+            className="photo-viewer fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black p-5 text-white"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                close();
+              }
+            }}
           >
-            Close
-          </button>
+            {/* Close button */}
 
-          {/* Previous */}
+            <button
+              type="button"
+              className="absolute right-4 top-4 z-30 bg-white px-4 py-3 font-semibold text-black"
+              onClick={close}
+              autoFocus
+            >
+              Close
+            </button>
 
-          <button
-            type="button"
-            aria-label="Previous photograph"
-            className="absolute left-3 top-1/2 z-20 -translate-y-1/2 bg-white/90 px-3 py-3 font-semibold text-black sm:px-4"
-            onClick={previous}
-          >
-            Prev
-          </button>
+            {/* Previous photograph */}
 
-          {/* Next */}
+            <button
+              type="button"
+              aria-label="Previous photograph"
+              className="absolute left-3 top-1/2 z-20 -translate-y-1/2 bg-white px-3 py-3 font-semibold text-black sm:px-4"
+              onClick={previous}
+            >
+              Prev
+            </button>
 
-          <button
-            type="button"
-            aria-label="Next photograph"
-            className="absolute right-3 top-1/2 z-20 -translate-y-1/2 bg-white/90 px-3 py-3 font-semibold text-black sm:px-4"
-            onClick={next}
-          >
-            Next
-          </button>
+            {/* Next photograph */}
 
-          {/* Full photograph */}
+            <button
+              type="button"
+              aria-label="Next photograph"
+              className="absolute right-3 top-1/2 z-20 -translate-y-1/2 bg-white px-3 py-3 font-semibold text-black sm:px-4"
+              onClick={next}
+            >
+              Next
+            </button>
 
-          <img
-            key={current.src}
-            src={imageSize(current.src, 2000)}
-            alt={current.alt}
-            width={current.width}
-            height={current.height}
-            className={`relative z-0 max-h-[74vh] w-auto max-w-[92vw] object-contain ${
-              closing
-                ? "lb-out"
-                : dir === "n"
-                  ? "slide-n"
-                  : dir === "p"
-                    ? "slide-p"
-                    : "lb-in"
-            }`}
-          />
+            {/* Full-size photograph */}
 
-          {/* Photograph information */}
+            <img
+              key={current.src}
+              src={imageSize(current.src, 2000)}
+              alt={current.alt}
+              width={current.width}
+              height={current.height}
+              className={`relative z-0 max-h-[74dvh] w-auto max-w-[92vw] object-contain ${
+                closing
+                  ? "lb-out"
+                  : dir === "n"
+                    ? "slide-n"
+                    : dir === "p"
+                      ? "slide-p"
+                      : "lb-in"
+              }`}
+            />
 
-          <p className="relative z-10 mt-4 max-w-prose text-center text-sm sm:text-base">
-            {current.title}
-            {current.description && `. ${current.description}`}
-          </p>
+            {/* Photograph information */}
 
-          <p className="mt-2 text-sm text-white/60">
-            {(open ?? 0) + 1} / {list.length}
-          </p>
-        </div>
-      )}
+            <p className="relative z-10 mt-4 max-w-prose text-center text-sm sm:text-base">
+              {current.title}
+              {current.description && `. ${current.description}`}
+            </p>
+
+            <p className="mt-2 text-sm text-white/60">
+              {(open ?? 0) + 1} / {list.length}
+            </p>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

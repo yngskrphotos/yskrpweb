@@ -22,7 +22,7 @@
   }
 }
 
-/* Global layout */
+/* General layout */
 
 * {
   min-width: 0;
@@ -223,7 +223,7 @@ textarea {
   animation: fade 0.3s;
 }
 
-/* Paper animation */
+/* Paper landing animation */
 
 .paper {
   opacity: 0;
@@ -231,7 +231,8 @@ textarea {
 }
 
 .paper.in {
-  animation: paperLand 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: paperLand 0.75s
+    cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 @keyframes paperLand {
@@ -276,7 +277,7 @@ textarea {
   --settle: 0deg;
 }
 
-/* Keep photographs at their full original proportions */
+/* Preserve full photograph proportions */
 
 .paper.torn img {
   clip-path: none;
@@ -317,7 +318,50 @@ textarea {
   }
 }
 
-/* Lightbox */
+/* Full-screen photograph viewer */
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #000;
+  isolation: isolate;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+/* Completely hide the original webpage behind the viewer */
+
+html:has(.photo-viewer),
+body:has(.photo-viewer) {
+  background: #000 !important;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+body:has(> .photo-viewer) > :not(.photo-viewer) {
+  visibility: hidden;
+}
+
+body:has(.photo-viewer)::after {
+  display: none;
+}
+
+.photo-viewer button {
+  touch-action: manipulation;
+}
+
+.photo-viewer img {
+  object-fit: contain;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+/* Lightbox animations */
 
 .bgin {
   animation: bgIn 0.24s ease-out both;
@@ -329,21 +373,21 @@ textarea {
 
 @keyframes bgIn {
   from {
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
   }
 
   to {
-    background-color: rgba(0, 0, 0, 0.95);
+    background-color: #000;
   }
 }
 
 @keyframes bgOut {
   from {
-    background-color: rgba(0, 0, 0, 0.95);
+    background-color: #000;
   }
 
   to {
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
   }
 }
 
@@ -444,40 +488,7 @@ textarea {
   }
 }
 
-/* Mobile adjustments */
-
-@media (max-width: 400px) {
-  .btn {
-    padding: 12px 17px;
-  }
-
-  h2 {
-    font-size: 2.5rem;
-  }
-
-  .paper.torn {
-    padding: 6px 6px 8px;
-    --settle: 0deg;
-  }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .paper,
-  .paper.torn {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Prevent horizontal scrolling on mobile */
+/* Mobile layout and overflow protection */
 
 @media (max-width: 1023px) {
   html,
@@ -502,5 +513,40 @@ textarea {
   .paper.torn:nth-child(3n+2),
   .paper.torn:nth-child(3n+3) {
     --settle: 0deg;
+  }
+
+  .photo-viewer {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .btn {
+    padding: 12px 17px;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  .paper.torn {
+    padding: 6px 6px 8px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .paper,
+  .paper.torn {
+    opacity: 1;
+    transform: none;
   }
 }
