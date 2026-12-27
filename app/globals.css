@@ -476,3 +476,31 @@ textarea {
     transform: none;
   }
 }
+
+/* Prevent horizontal scrolling on mobile */
+
+@media (max-width: 1023px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  main {
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  .paper.torn,
+  .paper.torn:nth-child(3n+2),
+  .paper.torn:nth-child(3n+3) {
+    --settle: 0deg;
+  }
+}
