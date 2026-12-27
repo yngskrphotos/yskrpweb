@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+studio/dist/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+
+# Starter images stay local; import to Sanity, not GitHub.
+/public/photos/
+studio/.sanity/
+
+# Private migration backups and original photo masters
+/sanity-sync-backup-*.json
+/photos/

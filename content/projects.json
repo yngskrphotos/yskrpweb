@@ -1,0 +1,52 @@
+{
+  "projects": [
+    {
+      "slug": "all-nations-volleyball",
+      "title": "All Nations Juniors 2026",
+      "intro": "A photographic collection from All Nations Volleyball.",
+      "cover": "/photos/all-nations-volleyball-01.webp"
+    },
+    {
+      "slug": "culture-day-dgs",
+      "title": "Culture Day DGS 2026",
+      "intro": "A photographic collection from Culture Day DGS.",
+      "cover": "/photos/culture-day-dgs-01.webp"
+    },
+    {
+      "slug": "rugby-2023",
+      "title": "DGS Y12 VS Y13 Rugby",
+      "intro": "A photographic collection from the DGS Y12 vs Y13 rugby match.",
+      "cover": "/photos/rugby-2023-01.webp"
+    },
+    {
+      "slug": "rugby-beths",
+      "title": "Beths GS vs. Gravesend GS",
+      "intro": "A photographic collection from the first round of the Mizen Cup where Beths went up against Gravesend Grammar.",
+      "cover": "/photos/rugby-beths-01.webp"
+    },
+    {
+      "slug": "sonic-soiree",
+      "title": "DGS Sonic Soiree 2024",
+      "intro": "A photographic collection from the Sonic Soiree hosted at DGS.",
+      "cover": "/photos/sonic-soiree-01.webp"
+    },
+    {
+      "slug": "sports-2023-2025",
+      "title": "DGS Sports Day 2023 & 2025",
+      "intro": "A photographic collection from DGS Sports Day from both 2023 & 2025.",
+      "cover": "/photos/sports-2023-2025-01.webp"
+    },
+    {
+      "slug": "volleyball-dartford",
+      "title": "Dartford Volleyball Club U16s GP",
+      "intro": "A photographic collection of Dartford VC at the Volleyball England U16 GP4.",
+      "cover": "/photos/volleyball-dartford-01.webp"
+    },
+    {
+      "slug": "volleyball-london-lynx",
+      "title": "London Lynx Volleyball",
+      "intro": "A photographic collection of two players from London Lynx VC at the Volleyball England National Junior Grand Prix U16.",
+      "cover": "/photos/volleyball-london-lynx-01.webp"
+    }
+  ]
+}

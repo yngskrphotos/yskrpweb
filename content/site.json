@@ -1,0 +1,69 @@
+{
+  "name": "YNGSKRPHOTOS",
+  "location": "Dartford, Kent",
+  "email": "rvphotography2010@outlook.com",
+  "instagram": "yngskrphotos",
+  "whatsapp": "+44 7395 920039",
+  "categories": [
+    "Sports",
+    "Portrait",
+    "Street",
+    "Automotive",
+    "Events",
+    "Lifestyle",
+    "Travel & Landscapes"
+  ],
+  "tagline": "Capturing real moments, unique perspectives and stories worth remembering.",
+  "about": [
+    "I’m Satwat Rasif, a photographer with a passion for capturing moments that tell a story. Photography, for me, is more than a hobby; it’s how I see the world. I’m drawn to the way a single frame can freeze a feeling, a place or a person in time, and I’m always looking for that perfect shot.",
+    "I’ve been doing photography for just over five years, learning from my father, who is also a professional photographer and videographer. Outside photography I’m a musician who plays guitar and sings, a keen volleyball and rugby player and a Sea Cadet of over five years, so I work well where focus, teamwork and discipline matter. I used to play cricket and football too, which helps me catch the shots that count in fast-paced games."
+  ],
+  "aboutDetails": {
+    "Journey": "Just over five years behind the camera, learning from my father, a professional photographer and videographer",
+    "Interests": "Music (guitar and singing), volleyball and sport",
+    "Experience": "Over 5 years as a Sea Cadet",
+    "Kit": "Nikon D7000 w/ 50mm f/1.8G; 18-105mm f/3.5 - 5.6ED VR ; Speedlight MK910-; Sony A7S Mark II w/ 50mm f/1.8 ; 24-105mm f/2.8 GM II"
+  },
+  "services": [
+    {
+      "title": "Individual portraits",
+      "desc": "Relaxed one-to-one sessions, indoors or out.",
+      "price": "From £25"
+    },
+    {
+      "title": "Sports",
+      "desc": "Fast-paced sports game and team photos",
+      "price": "From £50"
+    },
+    {
+      "title": "Couples and family",
+      "desc": "Natural, unposed photographs together.",
+      "price": "From £30"
+    },
+    {
+      "title": "Events",
+      "desc": "Parties, gigs and gatherings, covered candidly.",
+      "price": "Contact for a quote"
+    },
+    {
+      "title": "Automotive",
+      "desc": "Cars and bikes shot with real attitude.",
+      "price": "From £70"
+    },
+    {
+      "title": "Social media content",
+      "desc": "Photo sets made for your feed.",
+      "price": "Contact for a quote"
+    },
+    {
+      "title": "Commercial and brand",
+      "desc": "Imagery for small businesses and brands.",
+      "price": "Contact for a quote"
+    }
+  ],
+  "testimonials": [],
+  "owner": "Satwat Rasif",
+  "heroHeading": "Life, through\nmy lens.",
+  "heroPhoto": "/photos/rugby-beths-01.webp",
+  "aboutPhoto": ""
+}

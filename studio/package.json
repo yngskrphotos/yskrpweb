@@ -1,0 +1,9 @@
+{
+  "name":"yngskrphotos-studio",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"dev":"sanity dev","build":"sanity build","deploy":"sanity deploy","login":"sanity login"},
+  "dependencies":{"sanity":"^4.22.1","react":"^19.1.0","react-dom":"^19.1.0","styled-components":"^6.1.15"},
+  "devDependencies":{"typescript":"^5.8.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0"}
+}
